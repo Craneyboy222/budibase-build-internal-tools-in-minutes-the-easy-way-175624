@@ -1,0 +1,40 @@
+{
+  "name": "enterprise-app-builder",
+  "version": "1.0.0",
+  "description": "An enterprise-grade application builder with drag-and-drop interface, real-time updates, and customizable UI components.",
+  "main": "src/index.ts",
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "eslint . --ext .ts,.tsx"
+  },
+  "dependencies": {
+    "next": "13.0.0",
+    "react": "18.0.0",
+    "react-dom": "18.0.0",
+    "redux": "4.2.1",
+    "@reduxjs/toolkit": "1.8.6",
+    "tailwindcss": "3.2.7",
+    "node-fetch": "3.2.3",
+    "express": "4.18.2",
+    "pg": "8.8.0",
+    "jsonwebtoken": "9.0.0",
+    "oauth2": "2.0.1"
+  },
+  "devDependencies": {
+    "typescript": "4.9.0",
+    "eslint": "8.19.0",
+    "eslint-plugin-react": "7.31.8",
+    "@types/react": "18.0.0",
+    "@types/react-dom": "18.0.0",
+    "@types/express": "4.17.14",
+    "@types/node": "18.8.3",
+    "@tailwindcss/forms": "0.5.3"
+  },
+  "engines": {
+    "node": ">=16.0.0",
+    "npm": ">=8.0.0"
+  },
+  "license": "MIT"
+}

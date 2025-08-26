@@ -1,0 +1,11 @@
+{
+  "aiFeatures": {
+    "recommendations": true,
+    "errorDetection": true,
+    "performanceMonitoring": true
+  },
+  "integration": {
+    "apiCompatibility": "REST",
+    "database": "PostgreSQL"
+  }
+}

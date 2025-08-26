@@ -1,0 +1,24 @@
+import React from 'react';
+
+interface ModalProps {
+  isOpen: boolean;
+  onClose: () => void;
+  children: React.ReactNode;
+}
+
+const Modal: React.FC<ModalProps> = ({ isOpen, onClose, children }) => {
+  if (!isOpen) return null;
+
+  return (
+    <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center">
+      <div className="bg-white rounded shadow-lg p-4 max-w-lg w-full">
+        <button className="text-red-500 float-right" onClick={onClose} aria-label="Close Modal">
+          &times;
+        </button>
+        <div>{children}</div>
+      </div>
+    </div>
+  );
+};
+
+export default Modal;

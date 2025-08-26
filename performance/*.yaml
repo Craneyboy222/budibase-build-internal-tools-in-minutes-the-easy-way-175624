@@ -1,0 +1,59 @@
+loadBalancer:
+  enabled: true
+  config:
+    algorithm: round-robin
+    healthCheck:
+      interval: 10s
+      timeout: 5s
+      retries: 3
+
+autoScaling:
+  enabled: true
+  minInstances: 2
+  maxInstances: 10
+  metrics:
+    cpuUtilization:
+      target: 70
+
+frontendOptimization:
+  codeSplitting: true
+  lazyLoading: true
+
+apiCaching:
+  enabled: true
+  cacheDuration: 10m
+
+database:
+  connectionPooling:
+    maxPoolSize: 20
+
+monitoring:
+  prometheus:
+    enabled: true
+  grafana:
+    enabled: true
+
+cdn:
+  provider: Cloudflare
+  config:
+    cacheControl: public, max-age=31536000
+
+performanceTesting:
+  tools:
+    - name: Artillery
+      config:
+        scenarios:
+          - flow:
+              - get: "/api/applications"
+            weight: 70
+          - flow:
+              - post: "/api/users"
+                json:
+                  name: "Test User"
+                  email: "test@example.com"
+            weight: 30
+  thresholds:
+    responseTime:
+      max: 200ms
+    errorRate:
+      max: 1%

@@ -1,0 +1,35 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: grafana-dashboards
+  namespace: monitoring
+data:
+  enterprise-dashboard.json: |
+    {
+      "dashboard": {
+        "id": null,
+        "title": "Enterprise App Metrics",
+        "panels": [
+          {
+            "type": "graph",
+            "title": "HTTP Requests",
+            "targets": [
+              {
+                "expr": "sum(rate(http_requests_total[1m])) by (job)",
+                "legendFormat": "{{job}}"
+              }
+            ]
+          },
+          {
+            "type": "graph",
+            "title": "CPU Usage",
+            "targets": [
+              {
+                "expr": "sum(rate(container_cpu_usage_seconds_total[1m])) by (pod)",
+                "legendFormat": "{{pod}}"
+              }
+            ]
+          }
+        ]
+      }
+    }

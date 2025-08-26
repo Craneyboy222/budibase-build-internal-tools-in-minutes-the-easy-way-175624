@@ -1,0 +1,58 @@
+/* Utility styles */
+
+/* Flex utilities */
+.flex-center {
+  @apply flex items-center justify-center;
+}
+
+.flex-between {
+  @apply flex justify-between items-center;
+}
+
+/* Margin and Padding helpers */
+.mt-1 {
+  @apply mt-1;
+}
+
+.mb-1 {
+  @apply mb-1;
+}
+
+.px-2 {
+  @apply px-2;
+}
+
+.py-2 {
+  @apply py-2;
+}
+
+/* Text utilities */
+.text-center {
+  @apply text-center;
+}
+
+.text-right {
+  @apply text-right;
+}
+
+.text-left {
+  @apply text-left;
+}
+
+/* Width and Height utilities */
+.w-full {
+  @apply w-full;
+}
+
+.h-full {
+  @apply h-full;
+}
+
+/* Visibility */
+.hidden {
+  @apply hidden;
+}
+
+.visible {
+  @apply block;
+}

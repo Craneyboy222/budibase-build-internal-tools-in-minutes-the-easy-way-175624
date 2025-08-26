@@ -1,0 +1,51 @@
+name: CI/CD Pipeline
+
+on:
+  push:
+    branches:
+      - main
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+    - uses: actions/checkout@v2
+    - name: Set up Node.js
+      uses: actions/setup-node@v2
+      with:
+        node-version: '14'
+    - name: Install dependencies
+      run: npm install
+    - name: Run tests
+      run: npm test
+    - name: Build Docker images
+      run: |
+        docker build -t enterprise-app-frontend ./frontend
+        docker build -t enterprise-app-backend ./backend
+    - name: Push Docker images
+      run: |
+        echo "$DOCKER_PASSWORD" | docker login -u "$DOCKER_USERNAME" --password-stdin
+        docker push enterprise-app-frontend
+        docker push enterprise-app-backend
+    - name: Deploy to Kubernetes
+      run: kubectl apply -f k8s/deployment.yaml
+  security-scan:
+    runs-on: ubuntu-latest
+    steps:
+    - uses: actions/checkout@v2
+    - name: Run security scan
+      run: npm audit
+
+  blue-green-deploy:
+    runs-on: ubuntu-latest
+    needs: build
+    steps:
+    - name: Deploy to blue environment
+      run: kubectl apply -f k8s/blue-deployment.yaml
+    - name: Switch traffic to blue
+      run: kubectl apply -f k8s/service-blue.yaml
+    - name: Health check
+      run: curl --fail http://blue-enterprise-app-service
+    - name: Remove old green deployment
+      run: kubectl delete -f k8s/green-deployment.yaml
